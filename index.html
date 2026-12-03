@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Web Development Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showHome()">
+                <span class="logo-mark">Q</span>
+                <span>QuizMaster</span>
+            </a>
+
+            <span class="nav-label">WEB DEVELOPMENT QUIZZES</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Home Screen -->
+        <section id="home-screen" class="screen active">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <p class="eyebrow">LEARN SOMETHING. TEST YOURSELF.</p>
+
+                    <h1>How well do you know<br>
+                        <span>web development?</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        A simple place to practise your web development
+                        knowledge. Pick a topic, answer the questions
+                        and see how much you know.
+                    </p>
+
+                    <button class="primary-btn" onclick="showCategories()">
+                        Explore quizzes <span>→</span>
+                    </button>
+                </div>
+
+                <div class="hero-note">
+                    <div class="note-top">
+                        <span class="note-dot"></span>
+                        QUICK FACT
+                    </div>
+                    <h3>Small steps make<br>better developers.</h3>
+                    <p>Practice a little every day. That's how you improve.</p>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat">
+                    <h2>03</h2>
+                    <p>Quiz categories</p>
+                </div>
+
+                <div class="stat">
+                    <h2>30</h2>
+                    <p>Total questions</p>
+                </div>
+
+                <div class="stat">
+                    <h2>100%</h2>
+                    <p>Free to practise</p>
+                </div>
+            </div>
+
+            <div class="home-bottom">
+                <div>
+                    <p class="eyebrow">GET STARTED</p>
+                    <h2>Choose what you want to practise.</h2>
+                </div>
+
+                <button class="text-btn" onclick="showCategories()">
+                    View all topics →
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- Category Screen -->
+        <section id="category-screen" class="screen">
+
+            <button class="back-btn" onclick="showHome()">← Back to home</button>
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR PRACTICE SPACE</p>
+                <h1>Pick a topic.</h1>
+                <p>Each quiz has 10 questions. Take your time and do your best.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card">
+                    <div class="category-top">
+                        <span class="category-icon html-icon">5</span>
+                        <span class="question-tag">10 QUESTIONS</span>
+                    </div>
+
+                    <h2>HTML</h2>
+                    <p>Test your knowledge of HTML elements, tags, attributes and page structure.</p>
+
+                    <div class="category-footer">
+                        <span>Beginner friendly</span>
+                        <button onclick="startQuiz('html')">Start quiz →</button>
+                    </div>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-top">
+                        <span class="category-icon css-icon">#</span>
+                        <span class="question-tag">10 QUESTIONS</span>
+                    </div>
+
+                    <h2>CSS</h2>
+                    <p>Explore selectors, layouts, properties, colours and responsive design.</p>
+
+                    <div class="category-footer">
+                        <span>Beginner friendly</span>
+                        <button onclick="startQuiz('css')">Start quiz →</button>
+                    </div>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-top">
+                        <span class="category-icon js-icon">JS</span>
+                        <span class="question-tag">10 QUESTIONS</span>
+                    </div>
+
+                    <h2>JavaScript</h2>
+                    <p>Check your understanding of variables, functions, arrays and basic logic.</p>
+
+                    <div class="category-footer">
+                        <span>Beginner friendly</span>
+                        <button onclick="startQuiz('javascript')">Start quiz →</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+
+            <div class="quiz-header">
+                <button class="back-btn" onclick="showCategories()">← Categories</button>
+                <span id="quiz-category-label" class="question-tag">HTML QUIZ</span>
+            </div>
+
+            <div class="quiz-content">
+
+                <div class="quiz-progress-info">
+                    <span id="question-number">QUESTION 01 OF 10</span>
+                    <span id="progress-percent">10%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-fill"></div>
+                </div>
+
+                <div class="question-area">
+                    <p class="eyebrow">TAKE YOUR TIME</p>
+                    <h1 id="question-text">Question goes here?</h1>
+                </div>
+
+                <div id="options-container" class="options-container">
+                    <!-- Options are added using JavaScript -->
+                </div>
+
+                <div class="quiz-footer">
+                    <p id="selection-message">Select an answer to continue.</p>
+
+                    <button id="next-btn" class="primary-btn" disabled onclick="nextQuestion()">
+                        Next question →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+
+            <div class="result-container">
+
+                <p class="eyebrow">QUIZ COMPLETED</p>
+
+                <div class="result-icon">✓</div>
+
+                <h1 id="result-heading">Good work!</h1>
+
+                <p id="result-description">
+                    You have completed your quiz.
+                </p>
+
+                <div class="score-card">
+                    <p>YOUR FINAL SCORE</p>
+                    <h2 id="final-score">0/10</h2>
+                    <div class="score-line">
+                        <div id="score-fill"></div>
+                    </div>
+                    <span id="score-percentage">0% correct answers</span>
+                </div>
+
+                <div class="result-actions">
+                    <button class="primary-btn" onclick="restartQuiz()">
+                        Try again ↻
+                    </button>
+
+                    <button class="secondary-btn" onclick="showCategories()">
+                        Choose another quiz
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>QuizMaster © 2026</p>
+            <p>Made for learning and practising web development.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
